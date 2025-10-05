@@ -1,4 +1,5 @@
 import os, struct, time
+
 from Modules.StringID import StringID
 
 def clear():
@@ -19,9 +20,9 @@ def path_utf8(path, file) -> bytes:
 def mainscene(MapName, platform: str = "wii"):
     tape_empty = b'\x00\x00\x00\x01\x00\x00\x00\xA4\x9E\x84\x54\x60\x00\x00\x00\x9C\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00'
     mapname = MapName.lower()
-    output_folder_cache = f"{mapname}_wii/cache/itf_cooked/{platform}/world/maps/{mapname}/"
-    output_folder_legacy = f"{mapname}_wii/cache/itf_cooked/{platform}/cache/legacyconverteddata/{mapname}/"
-    output_folder_world = f"{mapname}_wii/world/maps/{mapname}/"
+    output_folder_cache = f"{mapname}_{platform}/cache/itf_cooked/{platform}/world/maps/{mapname}/"
+    output_folder_legacy = f"{mapname}_{platform}/cache/itf_cooked/{platform}/cache/legacyconverteddata/{mapname}/"
+    output_folder_world = f"{mapname}_{platform}/world/maps/{mapname}/"
     objects_cache = ["audio", "cinematics", "autodance", "graph", "menuart/textures", "menuart/actors", "timeline/pictos", "videoscoach"]
     for object_cache in objects_cache:
         os.makedirs(f"{output_folder_cache}/{object_cache}", exist_ok=True)
